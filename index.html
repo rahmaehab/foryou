@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine?</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(to right, #fa86bc, #646161);
+        font-family: Arial, sans-serif;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(73, 13, 60, 0.25);
+        width: 360px;
+    }
+
+    h1 {
+        color: #000000;
+        margin-bottom: 30px;
+        min-height: 80px;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    button {
+        padding: 12px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+    }
+
+    #yesBtn {
+        background-color: #f52dda;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: #f52dda;
+        color: white;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1 id="question">Be my Valentine ?</h1>
+
+    <div class="buttons" id="buttonRow">
+        <button id="yesBtn" onclick="yesClicked()">Yes </button>
+        <button id="noBtn" onclick="noClicked()">No </button>
+    </div>
+</div>
+
+<script>
+    const responses = [
+        "You sure about that :(",
+        "That answer felt rushed ",
+        "Think again.",
+        "Try once more ",
+        "This is getting funny :D",
+        "I don’t believe that one",
+        "You paused before clicking",
+        "Still deciding ?",
+        "That didn’t sound final :(",
+        "nooo think again",
+        "You’re overthinking",
+        "bakrahakk",
+        "One more time?",
+        "Still pretending?",
+        "betmoooot feya",
+        "That button is getting tired",
+        "You’re clicking like you mean yes ",
+        "You’re testing me Cuteee",
+        "We can do this all day",
+        "We’re basically flirting now",
+        "That was a soft no :(",
+        "You’re circling the answer :D"
+    ];
+
+    let index = 0;
+    let swapped = false; // false = Yes left, true = Yes right
+
+    function noClicked() {
+        if (index < responses.length) {
+            document.getElementById("question").innerText =
+                responses[index];
+            index++;
+        } else {
+            swapButtons();
+            document.getElementById("question").innerText =
+                "So what’s your answer now :)";
+        }
+    }
+
+    function swapButtons() {
+        const row = document.getElementById("buttonRow");
+        const yes = document.getElementById("yesBtn");
+        const no = document.getElementById("noBtn");
+
+        row.innerHTML = "";
+
+        if (!swapped) {
+            row.appendChild(no);
+            row.appendChild(yes);
+        } else {
+            row.appendChild(yes);
+            row.appendChild(no);
+        }
+
+        swapped = !swapped;
+    }
+
+    function yesClicked() {
+        const card = document.getElementById("card");
+
+        if (!swapped) {
+            card.innerHTML = `
+                <h1>WoooHoooo 
+                    good choice </h1>
+                <p>
+                    Knew you had taste ya lolo <br>
+
+
+                    love youu to the moon and never back 
+                </p>
+            `;
+        } else {
+            card.innerHTML = `
+                <h1>Tricked you :D</h1>
+                <p>
+                    It was the right answer anyway <3<br>
+                    You passed 
+
+                    *ps: i love you
+                </p>
+            `;
+        }
+    }
+</script>
+
+</body>
+</html>
